@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Друк Дніпро | Професійний Сервіс</title>
+    <style>
+        /* Палітра $100: Темно-зелений, Оливковий, Золотистий, Вугільний */
+        :root {
+            --primary: #013220;   --secondary: #4B5320;
+            --accent: #D4AF37;    --text: #f0f0f0; 
+            --bg: #1a1a1a;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background: var(--bg); color: var(--text); 
+            margin: 0; padding: 0; line-height: 1.6;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* Загальна контейнеризація та центрування */
+        section { 
+            width: 100%; max-width: 1200px; 
+            box-sizing: border-box; padding: 80px 20px; 
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            border-bottom: 1px solid var(--secondary); 
+        }
+
+        h1, h2, h3 { color: var(--accent); text-transform: uppercase; margin-bottom: 20px; }
+
+        /* HERO SECTION */
+        #hero { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--bg) 100%);
+            width: 100vw; max-width: 100%;
+        }
+        .hero-content { max-width: 800px; }
+        .hero-image img { 
+            max-width: 100%; height: auto; border-radius: 15px; 
+            border: 2px solid var(--accent); margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* CALCULATOR */
+        .calc-box { 
+            background: rgba(212, 175, 55, 0.1); 
+            padding: 30px; border-radius: 15px; border: 1px solid var(--accent); 
+            width: 100%; max-width: 450px; margin: 20px auto;
+        }
+        input, textarea { 
+            width: 100%; padding: 12px; margin: 10px 0; 
+            background: #2a2a2a; border: 1px solid var(--secondary); 
+            color: white; border-radius: 5px; box-sizing: border-box; text-align: center;
+        }
+
+        /* MATERIALS - Адаптивна сітка */
+        #materials { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; width: 100%;
+        }
+        .col { 
+            padding: 30px; background: var(--primary); border-radius: 12px; 
+            border-top: 4px solid var(--accent); display: flex; flex-direction: column; align-items: center;
+        }
+        ul { text-align: left; display: inline-block; }
+
+        /* UPLOAD FORM */
+        .upload-section {
+            background: #2a2a2a; border: 2px dashed var(--accent);
+            padding: 40px; border-radius: 15px; width: 100%; max-width: 500px;
+        }
+        .file-input-label {
+            display: inline-block; background: var(--accent); color: var(--bg);
+            padding: 12px 30px; border-radius: 5px; cursor: pointer;
+            font-weight: bold; transition: 0.3s; margin-bottom: 10px;
+        }
+        #file-upload { display: none; }
+        .submit-btn {
+            background: var(--accent); color: var(--bg); border: none; 
+            padding: 15px 40px; cursor: pointer; text-transform: uppercase;
+            font-weight: bold; width: 100%; border-radius: 5px; margin-top: 15px;
+        }
+
+        /* FOOTER & PRINTERS */
+        .printer-list { text-align: left; max-width: 500px; margin: 20px auto; }
+        .contacts { font-size: 1.2em; font-weight: bold; color: var(--accent); margin: 20px 0; }
+
+        /* Адаптивність для малих екранів */
+        @media (max-width: 600px) {
+            section { padding: 40px 15px; }
+            h1 { font-size: 1.5em; }
+            .calc-box, .upload-section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<section id="hero">
+    <div class="hero-content">
+        <h1>Друк на 3-D принтері в м. Дніпро</h1>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com" alt="3D Друк">
+        </div>
+        <p>Якісне виготовлення деталей, запчастин та аксесуарів</p>
+        
+        <div class="calc-box">
+            <h3>🧮 Онлайн калькулятор</h3>
+            <label>Вага виробу (грами):</label>
+            <input type="number" id="weight" placeholder="Наприклад: 100" oninput="calculate()">
+            <p>Вартість: <span id="total" style="color:var(--accent); font-size: 1.8em; font-weight: bold;">0</span> грн</p>
+        </div>
+
+        <div class="contacts">
+            📞 +38 (0XX) XXX-XX-XX <br> ✉️ your-email@gmail.com
+        </div>
+    </div>
+</section>
+
+<section id="materials">
+    <div class="col">
+        <h2>PETG Друк</h2>
+        <p>Міцний та зносостійкий матеріал для технічних завдань.</p>
+        <ul>
+            <li>Стійкий до вологи та хімії</li>
+            <li>Витримує удари та тиск</li>
+            <li>Температура до 75°C</li>
+        </ul>
+    </div>
+    <div class="col">
+        <h2>PLA Друк</h2>
+        <p>Найкращий матеріал для сувенірів та точних макетів.</p>
+        <ul>
+            <li>Ідеальна гладка поверхня</li>
+            <li>Екологічно чистий склад</li>
+            <li>Швидке виготовлення</li>
+        </ul>
+    </div>
+</section>
+
+<section id="about">
+    <h2>Про майстерню</h2>
+    <p>Моє обладнання забезпечує безперебійний друк 24/7 з високою повторюваністю результату.</p>
+    
+    <div class="printer-list">
+        <p>✅ <strong>Bambu Lab P1S</strong> — швидкість та точність.</p>
+        <p>✅ <strong>Creality Ender 3 V3</strong> — надійність у деталях.</p>
+        <p>✅ <strong>Anycubic Kobra 2 Plus</strong> — великі формати.</p>
+    </div>
+
+    <div class="upload-section">
+        <h3>Замовлення в Telegram</h3>
+        <p>Завантажте STL-файл для оцінки вартості</p>
+        
+        <form id="tg-form" action="https://formspree.io/f/xojnggjn" method="POST" enctype="multipart/form-data">
+            <label for="file-upload" class="file-input-label">📁 ОБРАТИ ФАЙЛ</label>
+            <input type="file" name="attachment" id="file-upload" onchange="updateFileName()">
+            <div id="file-name" style="margin-bottom: 10px; color: var(--accent); font-size: 0.85em;">Файл не обрано</div>
+            
+            <input type="tel" name="phone" placeholder="Ваш номер телефону" required>
+            <textarea name="comment" placeholder="Коментар до замовлення..."></textarea>
+            <input type="hidden" name="estimated_price" id="hidden-price" value="0">
+            
+            <button type="submit" class="submit-btn">Відправити на прорахунок</button>
+            <p id="status"></p>
+        </form>
+    </div>
+</section>
+
+<script>
+    function calculate() {
+        const weight = document.getElementById('weight').value;
+        const price = 2; 
+        const total = weight > 0 ? Math.round(weight * price) : 0;
+        document.getElementById('total').innerText = total;
+        document.getElementById('hidden-price').value = total + " грн";
+    }
+
+    function updateFileName() {
+        const input = document.getElementById('file-upload');
+        document.getElementById('file-name').innerText = input.files.length > 0 ? "Обрано: " + input.files[0].name : "Файл не обрано";
+    }
+
+    const form = document.getElementById("tg-form");
+    const status = document.getElementById("status");
+
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        status.innerHTML = "Надсилаю...";
+        
+        const response = await fetch(form.action, {
+            method: 'POST', body: data, headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            status.style.color = "#D4AF37";
+            status.innerHTML = "✅ Успішно надіслано!";
+            form.reset();
+            document.getElementById('file-name').innerText = "Файл не обрано";
+        } else {
+            status.style.color = "red";
+            status.innerHTML = "❌ Помилка. Перевірте форму.";
+        }
+    };
+</script>
+
+</body>
+</html>
